@@ -1,0 +1,652 @@
+﻿
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevStore - E-Commerce</title>
+
+    <!-- Bootstrap 5 e CSS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome (Ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- SweetAlert2 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+    <!-- Nosso CSS personalizado -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Conteúdo da tela entrará aqui -->
+    <!-- 1. TopBar (Barra Superior de Avisos) -->
+    <!-- Topbar Infinita -->
+    <div class="topbar-ticker bg-dark text-white py-2 overflow-hidden position-relative">
+        <div class="ticker-track d-flex gap-5 fw-semibold fs-7">
+            <!-- Bloco 1 de Mensagens -->
+            <div class="ticker-content d-flex gap-5 align-items-center flex-shrink-0">
+                <span><i class="fa-solid fa-truck-fast text-warning me-2"></i>Frete Grátis para todo o Brasil em compras acima de R$ 199</span>
+                <span><i class="fa-solid fa-credit-card text-info me-2"></i>Parcele em até 10x Sem Juros no Cartão</span>
+                <span><i class="fa-solid fa-bolt text-warning me-2"></i>Ofertas de Cupom BALANGA15 com 15% OFF</span>
+                <span><i class="fa-solid fa-shield-halved text-success me-2"></i>Compra 100% Segura e Garantida</span>
+            </div>
+            <!-- Bloco 2 (Duplicado para o efeito contínuo sem cortes) -->
+            <div class="ticker-content d-flex gap-5 align-items-center flex-shrink-0" aria-hidden="true">
+                <span><i class="fa-solid fa-truck-fast text-warning me-2"></i>Frete Grátis para todo o Brasil em compras acima de R$ 199</span>
+                <span><i class="fa-solid fa-credit-card text-info me-2"></i>Parcele em até 10x Sem Juros no Cartão</span>
+                <span><i class="fa-solid fa-bolt text-warning me-2"></i>Ofertas de Cupom BALANGA15 com 15% OFF</span>
+                <span><i class="fa-solid fa-shield-halved text-success me-2"></i>Compra 100% Segura e Garantida</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Navbar Principal -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top py-3">
+        <div class="container">
+            <!-- Logo da Loja -->
+            <a class="navbar-brand fw-bold text-primary fs-3" href="#">
+                <i class="fa-solid fa-bag-shopping me-2"></i>BalangaStore
+            </a>
+
+            <!-- Botão Menu Mobile (Hamburguer) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Conteúdo Centralizado -->
+            <div class="collapse navbar-collapse" id="navbarContent">
+
+                <!-- Campo de Busca -->
+                <form class="d-flex mx-auto my-2 my-lg-0 w-50" onsubmit="return false;">
+                    <div class="input-group">
+                        <input id="inputBusca" class="form-control border-end-0" type="search" placeholder="Buscar produtos, marcas..." aria-label="Search">
+                        <button class="btn btn-outline-secondary border-start-0 bg-white" type="button">
+                            <i class="fa-solid fa-magnifying-glass text-muted"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Ações: Login e Carrinho -->
+                <div class="d-flex align-items-center gap-3">
+
+                    <!-- Área do Usuário (Entrar vs Perfil) -->
+                    <div id="areaUsuario">
+
+                        <!-- Quando deslogado -->
+                        <div id="menuDeslogado">
+                            <button class="btn btn-outline-primary d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#authModal">
+                                <i class="fa-solid fa-user me-1"></i>
+                                <span class="text-decoration-none d-md-inline">Entrar</span>
+                            </button>
+                        </div>
+
+                        <!-- Quando logado (escondido com d-none) -->
+                        <div id="menuLogado" class="d-none">
+                            <div class="dropdown">
+                                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2 border rounded-pill px-3" type="button" id="dropdownPerfil" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fa-solid fa-user-circle text-primary fs-5"></i>
+                                    <span id="nomeUsuarioHeader" class="fw-bold small">Usuário</span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="dropdownPerfil">
+                                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-user me-2"></i>Meu Prefil</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><button class="dropdown-item text-danger" id="btnLogout"><i class="fa-solid fa-right-from-bracket me-2"></i>Sair</button></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-outline-primary position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#carrinhoOffcanvas">
+                        <i class="fa-solid fa-cart-shopping fs-5"></i>
+                        <span class="text-decoration-none d-md-inline">Carrinho</span>
+                        <span id="contadorCarrinho" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            0
+                        </span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </nav>
+
+    <!-- 3. Menu de Categorias Dinâmico -->
+
+    <div class="bg-light border-bottom mb-4">
+        <div class="container">
+            <ul id="menuCatergorias" class="nav nav-pills py-2 gap-2 overflow-auto text-nowrap">
+                <!-- Categoria Padrão: Todos os Produtos -->
+                <li class="nav-item">
+                    <button class="btn btn-sm btn-outline-primary active rounded-pill px-3" onclick="carregarProdutos()">
+                        <i class="fa-solid fa-border-all me-1"></i> Todos
+                    </button>
+                </li>
+                <!-- Os botões das categorias da API serão injetados aqui via JS -->
+            </ul>
+        </div>
+
+        <!-- 4. Banner Hero (Carrossel de Destaques) -->
+        <div class="container mb-5">
+            <div id="carouselPrincipal" class="carousel slide shadow-sm rounded-4 overflow-hidden" data-bs-ride="carousel">
+
+                <!-- Indicadores (Bolinhas) -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselPrincipal" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#carouselPrincipal" data-bs-slide-to="1"></button>
+                </div>
+
+                <!-- Slides do Carrossel -->
+                <div class="carousel-inner">
+
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active bg-primary text-white p-5 text-center text-md-start">
+                        <div class="row align-items-center py-4">
+                            <div class="col-md-7 ps-md-5">
+                                <span class="badge bg-warning text-dark mb-2 fw-bold">OFERTA ESPECIAL</span>
+                                <h1 class="display-4 fw-bold">Tecnologia de Ponta para Você</h1>
+                                <p class="lead">Confira nossa nova linha de produtos com até 30% de desconto.</p>
+                                <a href="#vitrine" class="btn btn-lighr btn-lg fw-bold text-primary px-4 mt-2">Aproveita Agora</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="carousel-item bg-dark text-white p-5 text-center text-md-start">
+                        <div class="row align-items-center py4">
+                            <div class="col-md-7 ps-md-5">
+                                <span class="badge bg-danger mb-2 fw-bold">QUEIMA DE ESTOQUE</span>
+                                <h1 class="display-4 fw-bold">Frete Grátis em Tudo</h1>
+                                <p class="lead">Aproveita as melhores marcas com entrega rápida para todo o Brasil</p>
+                                <a href="#vitrine" class="btn btn-outline-primary btn-lg fw-bold px-4 mt-2">Ver Catálogo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botões de Anterior/Próximo -->
+                <button class="carousel-control-prev" data-bs-target="#carouselPrincipal" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselPrincipal" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 5.1 Banner de Promoção Relâmpago e Cupom -->
+        <section class="container my-4">
+            <div class="promo-banner-gradient p-4 rounded-4 shadow-lg text-white position-relative overflow-hidden">
+                <div class="row align-items-center g-3">
+
+                    <!-- Lado Esquerdo: Texto e Animação de Destaque -->
+                    <div class="col-lg-7 text-center text-lg-start">
+                        <span class="badge bg-warning text-dark fw-bold mb-2 text-uppercase tracking-wider">
+                            <i class="fa-solid fa-bolt me-1"></i> Oferta de Hoje
+                        </span>
+                        <h3 class="fw-extrabold mb-1 display-6">Ganhe <span class="text-warning">15% OFF</span> na Primeira Compra!</h3>
+                        <p class="mb-0 text-white-50">Use o cupom no checkout e aproveite os melhores descontos da semana.</p>
+                    </div>
+
+                    <!-- Lado Direito: Caixa do Cupom Clicável -->
+                    <div class="col-lg-5 d-flex justify-content-center justify-content-lg-end">
+                        <div class="cupom-box d-flez align-items-center bg-dark bg-opacity-50 p-2 ps-3 rounded-3 border border-warning border-opacity-50">
+                            <span class="d-block text-white-50 text-uppercase style-micro-text">Código do Cupom</span>
+                            <span class="fw-bold text-warning fs-5 tracking-widest" id="textoCupom">BALANGA15</span>
+                        </div>
+                        <button class="btn btn-warning fw-bold px-3 py-2 rounded-2 d-flex align-items-center gap-2 btn-copiar" onclick="copiarCupom()">
+                            <i class="fa-regular fa-copy"></i>Copiar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 5. Seção de Benefícios (Diferenciais) -->
+        <div class="container mb-5">
+            <div class="row g-3 text-center">
+
+                <!-- Benefício 1: Envio -->
+                <div class="col-md-3 col-6">
+                    <div class="p-3 border rounded-3 bg-white shadow-sm h-100">
+                        <i class="fa-solid fa-truck-fast text-primary fs-2 mb-2"></i>
+                        <h6 class="fw-bold mb-1">Envio Rápido</h6>
+                        <small class="text-muted">Para todo o Brasil</small>
+                    </div>
+                </div>
+
+                <!-- Benefício 2: Pagamento -->
+                <div class="col-md-3 col-6">
+                    <div class="p-3 border rounded-3 bg-white shadow-sm h-100">
+                        <i class="fa-solid fa-credit-card text-primary fs-2 mb-2"></i>
+                        <h6 class="fw-bold mb-1">Até 12x Sem Juros</h6>
+                        <small class="text-muted">No cartão de crédito</small>
+                    </div>
+                </div>
+
+                <!-- Benefício 3: Segurança -->
+                <div class="col-md-3 col-6">
+                    <div class="p-3 border rounded-3 bg-white shadow-sm h-100">
+                        <i class="fa-solid fa-shield-halved text-primary fs-2 mb-2"></i>
+                        <h6 class="fw-bold mb-1">Compra 100% Segura</h6>
+                        <small class="text-muted">Seus dados protegidos</small>
+                    </div>
+                </div>
+
+                <!-- Benefício 4: Suporte -->
+                <div class="col-md-3 col-6">
+                    <div class="p-3 border rounded-3 bg-white shadow-sm h-100">
+                        <i class="fa-solid fa-headset text-primary fs-2 mb-2"></i>
+                        <h6 class="fw-bold mb-1">Suporte 24/7</h6>
+                        <small class="text-muted">Atendimento dedicado</small>
+                    </div>
+                </div>
+
+                <!-- 6.1 Seção de Marcas Parceiras -->
+                <!-- 6.1 Seção de Marcas Parceiras (Design Premium) -->
+                <section class="container my-5">
+                    <!-- Título com Pílula e Linha Decorativa -->
+                    <!-- Título de Marcas com Tipografia Avançada -->
+                    <div class="d-flex align-items-end justify-content-between mb-4 border-bottom pb-3">
+                        <div>
+                            <div class="d-inline-flex align-items-center gap-2 mb-1">
+                                <span class="badge rounded-pill bg-primary px-2 py-1 fs-7">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </span>
+                                <span class="text-uppercase fw-bold fs-7 tracking-widest text-primary">Marcas Oficiais</span>
+                            </div>
+                            <h3 class="fw-black text-dark mb-0 title-marcas-gradient">Trabalhamos com os Melhores</h3>
+                        </div>
+                        <div class="d-none d-md-flex align-items-center gap-2 text-muted small fw-semibold">
+                            <i class="fa-solid fa-shield-halved text-success fs-5"></i>
+                            <span>Garantia oficial e procedência 100% testada</span>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Grid de Cards Estilizados -->
+                    <div class="row row-cols-2 row-cols-md-4 g-3">
+
+                        <!-- Marca 1: Razer -->
+                        <div class="col">
+                            <div class="brand-card p-4 rounded-4 d-flex align-items-center justify-content-center border bg-white shadow-sm">
+                                <span class="fw-bold fs-4 brand-text razer-text"><i class="fa-solid fa-gamepad me-2"></i>RAZER</span>
+                            </div>
+                        </div>
+
+                        <!-- Marca 2: Logitech -->
+                        <div class="col">
+                            <div class="brand-card p-4 rounded-4 d-flex align-items-center justify-content-center border bg-white shadow-sm">
+                                <span class="fw-bold fs-4 brand-text logi-text"><i class="fa-solid fa-keyboard me-2"></i>LOGITECH</span>
+                            </div>
+                        </div>
+
+                        <!-- Marca 3: Corsair -->
+                        <div class="col">
+                            <div class="brand-card p-4 rounded-4 d-flex align-items-center justify-content-center border bg-white shadow-sm">
+                                <span class="fw-bold fs-4 brand-text corsair-text"><i class="fa-solid fa-microchip me-2"></i>CORSAIR</span>
+                            </div>
+                        </div>
+
+                        <!-- Marca 4: Redragon -->
+                        <div class="col">
+                            <div class="brand-card p-4 rounded-4 d-flex align-items-center justify-content-center border bg-white shadow-sm">
+                                <span class="fw-bold fs-4 brand-text redragon-text"><i class="fa-solid fa-dragon me-2"></i>REDRAGON</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 6.2 Filtros Rápidos por Categoria -->
+                <section class="container mb-4">
+                    <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap">
+
+                        <button class="btn btn-category-pill active" onclick="filtrarCategoria('todos')">
+                            <i class="fa-solid fa-border-all me-2"></i>Todos os Produtos
+                        </button>
+
+                        <button class="btn btn-category-pill" onclick="filtrarCategoria('perifericos')">
+                            <i class="fa-solid fa-headset me-2"></i>Periféricos
+                        </button>
+
+                        <button class="btn btn-category-pill" onclick="filtrarCategoria('hardware')">
+                            <i class="fa-solid fa-microchip me-2"></i>Hardware
+                        </button>
+
+                        <button class="btn btn-category-pill" onclick="filtrarCategoria('monitored')">
+                            <i class="fa-solid fa-desktop me-2"></i>Monitores
+                        </button>
+                    </div>
+                </section>
+
+
+                <!-- 7. Vitrine de Produtos -->
+                <section id="Vitrine" class="container mb-5 mt5 pt-3">
+                    <!-- Título da Seção -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="fw-bold m-0"><i class="fa-solid fa-fire text-danger me-2"></i>Produtos em Destaque</h3>
+                        <span class="text-muted small">Mostrando produtos disponíveis</span>
+                    </div>
+
+                    <!-- Container onde o JavaScript vai injetar os produtos da API -->
+                    <div id="listaProdutos" class="row g-4">
+
+                    </div>
+                </section>
+
+                <!-- Seção de Depoimentos -->
+                <section class="container my-5 py-4">
+                    <div class="text-center mb-5">
+                        <span class="text-uppercase tracking-wider text-primary small fw-bold">Comunidade Balanga</span>
+                        <h3 class="fw-black text-dark mt-1">O que nossos clientes dizem</h3>
+                    </div>
+                    <div class="row g-4">
+
+                        <!-- Depoimento 1 -->
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white">
+                                <div class="text-warning mb-2 fs-7">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-solid"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-muted small flex-grow-1">Entrega super rápida! O teclado chegou em 2 dias bem embalado. Qualidade indiscutível.</p>
+                                <div class="bg-primary text-white rounded-circle fw-bold d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">LC</div>
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-dark fs-6">Lucas Costa</h6>
+                                    <small class="text-muted fs-7"><i class="fa-solid fa-circle-check text-success me-1"></i>Comprador Verificado</small>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Depoimento 2 -->
+                        <div class="col-md-4">
+                            <div class="cad border-0 shadow-sm rounded-4 p-4 h-100 bg-white">
+                                <div class="text-warning mb-2 fs-7">
+                                    <i class="fa-solid" fa-star></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-muted small flex-grow-1">O suporte ao cliente é excelente. Tive uma dúvida sobre o cupom e me responderam em minutos!</p>
+                                <div class="d-flex align-items-center gap-3 mt-3">
+                                    <div class="bg-danger text-white rounded-circle fw-bold d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">AM</div>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-dark fs-6">Amanda Melo</h6>
+                                    <small class="text-muted fs-7"><i class="fa-solid fa-circle-check text-success me-1"></i>Compradora Verificada</small>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Depoimento 3 -->
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white">
+                                <div class="text-warning mb-2 fs-7">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-muted small flex-grow-1">Preços imbatíveis e produtos 100% originais. Já é a minha terceira compra na BalangaStore.</p>
+                                <div class="d-flex align-items-center gap-3 mt-3">
+                                    <div class="bg-dark text-white rounded-circle fw-bold d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">RD</div>
+                                </div>  
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-dark fs-6">Rodrigo Dias</h6>
+                                    <small class="text-muted fs-7"><i class="fa-solid fa-circle-check text-success me-1"></i>Comprador Verificado</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seção Newsletter -->
+                <section class="container my-5">
+                    <div class="bg-dark text-white rounded-5 p-4 p-md-5 position-relative overflow-hidden shadow-lg">
+                        <div class="row align-items-center position-relative z-1">
+                            <div class="col-lg-6 mb-3 mb-lg-0">
+                                <span class="badge bg-primary px-3 py-2 rounded-pill fw-bold mb-2">Clube de Vantagens</span>
+                                <h3 class="fw-black text-white mb-1">Receba ofertas secretas no seu e-mail</h3>
+                                <p class="text-muted small mb-0">Cadastre-se e ganhe R$ 20,00 de desconto no seu próximo pedido.</p>
+                            </div>
+                            <div class="col-lg-6">
+                                <form onsubmit="event.preventDefault();" class="d-flex gap-2">
+                                    <input type="email" class="form-control form-control-lg rounded-pill border-0 px-4 fs-6" placeholder="Digite seu melhor e-mail...">
+                                    <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4 fw-bold text-nowrap">
+                                        Cadastar <i class="fa-solid fa-paper-plane ms-1"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 10. Rodapé (Footer) -->
+                <footer class="bg-dark text-white pt-5 pb-4 mt-5">
+                    <div class="container">
+                        <div class="row g-4">
+
+                            <!-- Coluna 1: Sobre a Loja -->
+                            <div class="col-lg-4 col-md-6">
+                                <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-bag-shopping me-2"></i>BalangaStore</h5>
+                                <p class="text-secondary small">A sua loja completa de eletrônico e acessórios. Qualidade, preço justo e entrega rápida paa todo o Brasil.</p>
+                                <div class="d-flex gap-3 fs-5 text-secondary">
+                                    <a href="#" class="text-secondary"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="#" class="text-secondary"><i class="fa-brands fa-facebook"></i></a>
+                                    <a href="#" class="text-secondary"><i class="fa-brands fa-whatsapp"></i></a>
+                                </div>
+                            </div>
+
+                            <!-- Coluna 2: Links Rápidos -->
+                            <div class="col-lg-2 col-md-6">
+                                <h6 class="fw-bold mb-3">Navegação</h6>
+                                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                                    <li><a href="#" class="text-decoration-none text-secondary">Início</a></li>
+                                    <li><a href="#vitrine" class="text-decoration-none text-secondary">Produtos</a></li>
+                                    <li><a href="#" class="text-decoration-none text-secondary">Categorias</a></li>
+                                    <li><a href="#" class="text-decoration-none text-secondary">Promoções</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Coluna 3: Atendimento -->
+                            <div class="col-lg-3 col-md-6">
+                                <h6 class="fw-bold mb-3">Atendimento</h6>
+                                <ul class="list-unstyled text-secondary small d-flex flex-column gap-2">
+                                    <li><i class="fa-solid fa-envelope me-2"></i>suporte@balangastore.com</li>
+                                    <li><i class="fa-solid fa-phone me-2"></i>(14) 99854-8456</li>
+                                    <li><i class="fa-solid fa-clock me-2"></i>Seg - Sex: 08h às 18h</li>
+                                </ul>
+                            </div>
+
+                            <!-- Coluna 4: Formas de Pagamento -->
+                            <div class="col-lg-3 col-md-6 text-start">
+                                <div class="d-inline-flex flex-column align-items-center">
+                                    <h6 class="fw-bold mb-3 w-100 text-center ">Pagamento Seguro</h6>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <!-- VISA -->
+                                        <span class="border border-secondary rounded text-secondary d-inline-flex align-items-center justify-content-center fw-bold fs-6" style="width: 50px; height: 32px;">
+                                            <i class="fa-brands fa-cc-visa fs-4"></i>
+                                        </span>
+                                        <!-- MASTERCARD -->
+                                        <span class="border border-secondary rounded text-secondary d-inline-flex align-items-center justify-content-center fw-bold fs-6" style="width: 50px; height: 32px;">
+                                            <i class="fa-brands fa-cc-mastercard fs-4"></i>
+                                        </span>
+                                        <!-- PIX -->
+                                        <span class="border border-secondary rounded text-secondary d-inline-flex align-items-center justify-content-center fw-bold" style="width: 50px; height: 32px; font-size: 11px;">
+                                            PIX
+                                        </span>
+                                        <!-- BOLETO -->
+                                        <span class="border border-secondary rounded text-secondary d-inline-flex align-items-center justify-content-center fw-bold" style="width: 55px; height: 32px; font-size: 10px;">
+                                            BOLETO
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <hr class="borde-secondary my-4" />
+
+                        <!-- Linha dos Direitos Autorais -->
+                        <div class="text-center text-secondary small">
+                            <p class="mb-0">&copy; 2026 BalangaStore. Todos os direitos reservados.</p>
+                        </div>
+                    </div>
+                </footer>
+
+
+
+
+                <!-- 8. Gaveta Lateral do Carrinho (Offcanvas) -->
+                <div class="offcanvas offcanvas-end" tabindex="-1" id="carrinhoOffcanvas" aria-labelledby="carrinhoOffcanvasLabel">
+                    <!-- Cabeçalho do Carrinho -->
+                    <div class="offcanvas-header border-bottom">
+                        <h5 class="offcanvas-title fw-bold" id="carrinhoOffcanvasLabel">
+                            <i class="fa-solid fa-cart-shopping me-2 text-primary"></i>Seu Carrinho
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+
+                    <!-- Corpo: Lista de Itens do Carrinho -->
+                    <div class="offcanvas-body d-flex flex-column">
+                        <!-- Área onde o JS vai desenhar os produtos do carrinho -->
+                        <div id="listaCarrinho" class="flex-grow-1 overflow-auto">
+
+                        </div>
+                        <!-- Rodapé do Carrinho (Resumo de Valores) -->
+                        <div class="border-top pt-3 mt-3">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="fs-5 fw-bold">Total:</span>
+                                <span id="carrinhoTotal" class="fs-4 fw-bold text-primary">R$ 299,00</span>
+                            </div>
+                            <button type="button" id="finalizarCompra" class="btn btn-primary w-100 py-2 fw-bold rounded-3" onclick="finalizarCompra()">
+                                Finalizar Compra
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. Modal de Autenticação (Login / Cadastro) -->
+                <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content rounded-4 border-0 shadow">
+                            <!-- Cabeçalho do Modal com Abas -->
+                            <div class="modal-header border-bottom-0 pb-0">
+                                <ul class="nav nav-tabs w-100 border-bottom-0" id="authTab" role="tablist">
+                                    <li class="nav-item flex-fill text-center" role="presentation">
+                                        <button class="nav-link active fw-bold w-100" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-tab-pane" type="button" role="tab">
+                                            Entrar
+                                        </button>
+                                    </li>
+                                    <li class="nav-item flex-fill text-center" role="presentation">
+                                        <button class="nav-link fw-bold w-100" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-tab-pane" type="button" role="tab">
+                                            Criar Conta
+                                        </button>
+                                    </li>
+                                </ul>
+                                <button type="button" class="btn-close ms-2" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+
+                            <!-- Corpo do Modal (Formulários) -->
+                            <div class="modal-body p-4">
+                                <div class="tab-content" id="authTabConten">
+
+                                    <!-- ABA 1: Formulário de Login -->
+                                    <div class="tab-pane fade show active" id="login-tab-pane" role="tabpanel" tabindex="0">
+                                        <form id="formLogin">
+                                            <div class="mb-3">
+                                                <label class="form-label small fw-bold">E-mail</label>
+                                                <input type="email" class="form-control rounded-3" id="loginEmail" placeholder="seu@email.com" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label small fw-bold">Senha</label>
+                                                <input type="password" class="form-control rounded-3" id="loginSenha" placeholder="******" required>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-3 mt-2">
+                                                Entrar
+                                            </button>
+                                        </form>
+                                    </div>
+
+
+                                    <!-- ABA 2: Formulário de Cadastro -->
+                                    <div class="tab-pane fade" id="register-tab-pane" id="register-tab-pane" role="tabpanel" tabindex="0">
+                                        <form id="formCadastro">
+                                            <div class="mb-3">
+                                                <label class="form-label small fw-bold">Nome Completo</label>
+                                                <input type="text" class="form-control rounded-3" id="cadNome" placeholder="Seu Nome" required>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label small fw-bold">E-mail</label>
+                                                <input type="email" class="form-control rounded-3" id="cadEmail" placeholder="seu@email.com" required>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="cadCpf" class="form-label">CPF</label>
+                                                <input type="text" class="form-control" id="cadCpf" placeholder="00000000000" required>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="=cadTelefone" class="form-label">Telefone</label>
+                                                <input type="tel" class="form-control" id="cadTelefone" placeholder="(11)998435614" required>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label small fw-bold">Senha</label>
+                                                <input type="password" class="form-control rounded-3" id="cadSenha" placeholder="******" required>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-3 mt-2">
+                                                Cadastrar
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal Quick View (Espiadinha Rápida) -->
+    <div class="modal fade" id="modalQuickView" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content rounded-4 border-0 shadow-lg">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+
+                <div class="modal-body" p-4>
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-6 text-center bg-light rounded-4 p-3">
+                            <img src="https://picsum.photos/id/0/400/300" id="quickViewImage" class="img-fluid rounded-3" alt="Produto">
+                        </div>  
+                        <div class="col-md-6">
+                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-3 fw-bold text-uppercase fs-7 mb-2" id="qv-categoria">Periféricos</span>
+                            <h4 class="fw-blcak text-dark" id="quickViewTitle">Teclado Mecânico RGB</h4>
+                            <p class="text-muted small my-3" id="quickViewDescription">SSwitch azul tátil, estrutura em alumínio e iluminação RGB customizável por software.</p>
+                            <div class="d-flex align-items-baseline gap-2 mb-4">
+                                <span class="fs-3 fw-bold text-primary" id="quickViewPrice">R$ 189,00</span>
+                                <small class="text-decoration-line-through tes-muted" id="quickViewOldPrice">R$ 250,00</small>
+                            </div>
+                            <button id=" adicionarAoCarrinho" class="btn btn-primary btn-lg w-100 rounded-3 fw-bold btn-add-cart">
+                                <i class="fa-solid fa-cart-plus me-2"></i>Adicionar ao Carrinho
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery, Bootstrap JS e SweetAlert2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Nosso arquivo JS personalizado -->
+    <script src="app.js" defer></script>
+</body>
+</html>

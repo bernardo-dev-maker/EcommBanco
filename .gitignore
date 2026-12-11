@@ -1,0 +1,11 @@
+# Pastas do C# / .NET
+bin/
+obj/
+.vs/
+
+# Senhas e configurações locais
+appsettings.json
+appsettings.Development.json
+
+# Dependências do Node (se houver no futuro)
+node_modules/

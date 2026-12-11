@@ -1,0 +1,174 @@
+﻿/* --- Banner de Promoção Relâmpago --- */
+.promo-banner-gradient {
+    background: linear-gradient(135deg, #0d6efd 0%, #6610f2 50%, #0b5ed7 100%);
+    background-size: 200% 200%;
+    animation: gradientAnimation 6s ease infinite;
+    box-shadow: 0 10px 30px rgba(13, 110, 253, 0.3) !important;
+}
+
+/* Animação do fundo gradiente */
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%}
+    50% {background-position: 100% 50%}
+    100% { background-position: 0% 50%; }
+}
+
+/* Estilização e Efeitos dos Textos e Cupom */
+.tracking-wider { letter-spacing: 1.5px; }
+.tracking-widest { letter-spacing: 2.5px; }
+.style-micro-text { font-size: 0.7rem; font-weight: 600; }
+
+.cupom-box {
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.cupom-box:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.4);
+}
+
+.btn-copiar {
+    transition: transform 0.2s ease;
+}
+
+.btn-copiar:active {
+    transform:scale(0.92);
+}
+
+/* --- Seção de Marcas Parceiras --- */
+.brand-card {
+    border-color: #e2e8f0 !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+}
+
+.brand-text {
+    color: #475569;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+/* Efeitos Hover Individuais de Neon */
+.brand-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08) !important;
+}
+
+.brand-card:hover .razer-text { color: #10b981; }
+.brand-card:hover .logi-text { color: #0284c7; }
+.brand-card:hover .corsair-text { color: #d97706; }
+.brand-card:hover .redragon-text { color: #dc2626;}
+
+/* Destaque para os Títulos de Seção */
+.tracking-wider {
+    letter-spacing: 2px;
+}
+
+/* --- Tipografia de Destaque das Marcas --- */
+.title-marcas-gradient {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.fs-7 {
+    font-size: 0.75rem;
+}
+
+
+/* --- Botões de Filtro por Categoria --- */
+.btn-category-pill {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+    .btn-category-pill:hover {
+        color: #0d6efd;
+        border-color: #0d6efd;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(13, 110, 253, 0.15);
+    }
+
+    /* Estado Ativo (Selecionado) */
+    .btn-category-pill.active {
+        background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+        color: #ffffff !important;
+        border-color: transparent;
+        box-shadow: 0 8px 20px rgba(13, 110, 253, 0.35);
+    }
+
+
+/* --- Topbar Infinita (Ticker) --- */
+.topbar-ticker {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ticker-track {
+    width: max-content;
+    animation: marqueeInfinita 25s linear infinite;
+}
+
+/* Pausa a rolagem suavemente ao passar o mouse para o usuário conseguir ler */
+.topbar-ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+@keyframes marqueeInfinita {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* --- Cards da Vitrine de Produtos --- */
+.card-produto {
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid #e2e8f0;
+}
+
+    /* Efeito Hover 3D: O card sobe, ganha sombra profunda e destaca a imagem */
+.card-produto:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+    border-color: #0d6efd !important;
+}
+
+.card-produto .img-container {
+    overflow: hidden;
+    position: relative;
+}
+
+    .card-produto:hover img {
+        transform: scale(1.08); /* Zoom suave na foto do produto */
+    }
+
+/* Botão "Adicionar ao Carrinho" animado */
+.btn-add-cart {
+    transition: all 0.2s ease;
+    font-weight: 700;
+}
+
+.btn-add-cart:hover {
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+    transform: scale(1.02);
+}
+
+/* Adicione no seu arquivo de estilo (style.css) */
+.compo-erro {
+    border: 2px solid #dc3545 !important; /* BORDA VERMELHA*/ 
+    box-shadow: 0 0 5px rgba(220, 53, 69 0.5) !important;
+}
